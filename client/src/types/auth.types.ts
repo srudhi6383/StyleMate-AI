@@ -2,6 +2,7 @@ export interface Preferences {
   styles: string[];
   favoriteColors: string[];
   clothingPreferences: string[];
+  stylingGoals: string[];
 }
 
 export interface User {
@@ -39,4 +40,8 @@ export interface LogoutResponse {
 export interface AuthState {
   user: User | null;
   initialized: boolean;
+}
+
+export interface UpdateProfileRequest {
+  name: string;
 }

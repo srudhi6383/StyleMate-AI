@@ -50,6 +50,11 @@ const userSchema = new mongoose.Schema(
         type: [String],
         default: [],
       },
+
+      stylingGoals: {
+        type: [String],
+        default: [],
+      },
     },
 
     isOnboarded: {

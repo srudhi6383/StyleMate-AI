@@ -29,6 +29,9 @@ import Register from "./pages/auth/Register";
 import Dashboard from "./pages/Dashboard";
 import DashboardLayout from "./layouts/DashboardLayout";
 import ComingSoon from "./pages/ComingSoon";
+import Onboarding from "./pages/Onboarding";
+import Profile from "./pages/Profile";
+import OnboardingGuard from "./routes/OnboardingGuard";
 
 const App = () => {
   const dispatch = useAppDispatch();
@@ -102,7 +105,14 @@ const App = () => {
     {/* Protected routes */}
     <Route element={<ProtectedRoute />}>
 
-      <Route element={<DashboardLayout />}>
+  <Route
+    path="/onboarding"
+    element={<Onboarding />}
+  />
+
+  <Route element={<OnboardingGuard />}>
+
+    <Route element={<DashboardLayout />}>
 
         <Route
           path="/dashboard"
@@ -179,15 +189,10 @@ const App = () => {
           }
         />
 
-        <Route
-          path="/profile"
-          element={
-            <ComingSoon
-              title="My Profile"
-              description="Manage your account and personalise your fashion preferences."
+            <Route
+              path="/profile"
+              element={<Profile />}
             />
-          }
-        />
 
         <Route
           path="/settings"
@@ -201,6 +206,7 @@ const App = () => {
 
       </Route>
     </Route>
+      </Route>
 
     <Route
       path="*"
