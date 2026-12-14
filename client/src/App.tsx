@@ -27,6 +27,8 @@ import Landing from "./pages/Landing";
 import Login from "./pages/auth/Login";
 import Register from "./pages/auth/Register";
 import Dashboard from "./pages/Dashboard";
+import DashboardLayout from "./layouts/DashboardLayout";
+import ComingSoon from "./pages/ComingSoon";
 
 const App = () => {
   const dispatch = useAppDispatch();
@@ -88,34 +90,124 @@ const App = () => {
   }
 
   return (
-    <Routes>
-      <Route path="/" element={<Landing />} />
+  <Routes>
+    <Route path="/" element={<Landing />} />
 
-      <Route element={<PublicRoute />}>
-        <Route
-          path="/login"
-          element={<Login />}
-        />
+    {/* Public routes */}
+    <Route element={<PublicRoute />}>
+      <Route path="/login" element={<Login />} />
+      <Route path="/register" element={<Register />} />
+    </Route>
 
-        <Route
-          path="/register"
-          element={<Register />}
-        />
-      </Route>
+    {/* Protected routes */}
+    <Route element={<ProtectedRoute />}>
 
-      <Route element={<ProtectedRoute />}>
+      <Route element={<DashboardLayout />}>
+
         <Route
           path="/dashboard"
           element={<Dashboard />}
         />
-      </Route>
 
-      <Route
-        path="*"
-        element={<Navigate to="/" replace />}
-      />
-    </Routes>
-  );
+        <Route
+          path="/wardrobe"
+          element={
+            <ComingSoon
+              title="My Wardrobe"
+              description="Organise your clothes and discover the possibilities hidden in your wardrobe."
+            />
+          }
+        />
+
+        <Route
+          path="/wardrobe/add"
+          element={
+            <ComingSoon
+              title="Add Clothing"
+              description="Upload clothing photos and let AI recognise their attributes."
+            />
+          }
+        />
+
+        <Route
+          path="/outfit-generator"
+          element={
+            <ComingSoon
+              title="AI Outfit Generator"
+              description="Generate personalised outfit combinations for every occasion."
+            />
+          }
+        />
+
+        <Route
+          path="/stylist"
+          element={
+            <ComingSoon
+              title="AI Stylist"
+              description="Your personal fashion assistant for everyday styling advice."
+            />
+          }
+        />
+
+        <Route
+          path="/saved-outfits"
+          element={
+            <ComingSoon
+              title="Saved Outfits"
+              description="Keep all your favourite outfit combinations in one place."
+            />
+          }
+        />
+
+        <Route
+          path="/calendar"
+          element={
+            <ComingSoon
+              title="Outfit Calendar"
+              description="Plan your outfits ahead and simplify your daily routine."
+            />
+          }
+        />
+
+        <Route
+          path="/analytics"
+          element={
+            <ComingSoon
+              title="Wardrobe Analytics"
+              description="Understand your wardrobe and discover your most-used clothing items."
+            />
+          }
+        />
+
+        <Route
+          path="/profile"
+          element={
+            <ComingSoon
+              title="My Profile"
+              description="Manage your account and personalise your fashion preferences."
+            />
+          }
+        />
+
+        <Route
+          path="/settings"
+          element={
+            <ComingSoon
+              title="Settings"
+              description="Customise your StyleMate AI experience."
+            />
+          }
+        />
+
+      </Route>
+    </Route>
+
+    <Route
+      path="*"
+      element={<Navigate to="/" replace />}
+    />
+  </Routes>
+);
 };
 
 export default App;
