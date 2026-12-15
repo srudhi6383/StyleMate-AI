@@ -11,8 +11,11 @@ import {
   notFound,
   errorHandler,
 } from "./middleware/error.middleware.js";
+import wardrobeRoutes from "./routes/wardrobe.routes.js";
+import { configureCloudinary } from "./config/cloudinary.js";
 
 dotenv.config();
+configureCloudinary();
 
 const app = express();
 
@@ -46,6 +49,7 @@ app.get("/api/health", (req, res) => {
 // Authentication routes
 app.use("/api/auth", authRoutes);
 app.use("/api/users", userRoutes);
+app.use("/api/wardrobe", wardrobeRoutes);
 
 // Error middleware
 app.use(notFound);
@@ -54,6 +58,21 @@ app.use(errorHandler);
 const PORT = process.env.PORT || 5000;
 
 const startServer = async () => {
+
+  const cloudinaryVariables = [
+    "CLOUDINARY_CLOUD_NAME",
+    "CLOUDINARY_API_KEY",
+    "CLOUDINARY_API_SECRET",
+  ];
+
+  for (const variable of cloudinaryVariables) {
+    if (!process.env[variable]) {
+      throw new Error(
+        `Missing environment variable: ${variable}`
+      );
+    }
+  }
+
   if (
     !process.env.MONGODB_URI ||
     !process.env.JWT_SECRET

@@ -1,3 +1,5 @@
+import multer from "multer";
+
 export const notFound = (req, res) => {
   res.status(404).json({
     success: false,
@@ -42,4 +44,13 @@ export const errorHandler = (err, req, res, next) => {
       stack: err.stack,
     }),
   });
+
+  if (err instanceof multer.MulterError) {
+    statusCode = 400;
+
+    message =
+      err.code === "LIMIT_FILE_SIZE"
+        ? "Image size must not exceed 5 MB"
+        : "Invalid image upload";
+  }
 };
