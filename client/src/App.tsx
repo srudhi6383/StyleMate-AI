@@ -32,6 +32,10 @@ import ComingSoon from "./pages/ComingSoon";
 import Onboarding from "./pages/Onboarding";
 import Profile from "./pages/Profile";
 import OnboardingGuard from "./routes/OnboardingGuard";
+import Wardrobe from "./pages/wardrobe/Wardrobe";
+import AddClothing from "./pages/wardrobe/AddClothing";
+import ClothingDetails from "./pages/wardrobe/ClothingDetails";
+import EditClothing from "./pages/wardrobe/EditClothing";
 
 const App = () => {
   const dispatch = useAppDispatch();
@@ -121,23 +125,22 @@ const App = () => {
 
         <Route
           path="/wardrobe"
-          element={
-            <ComingSoon
-              title="My Wardrobe"
-              description="Organise your clothes and discover the possibilities hidden in your wardrobe."
-            />
-          }
+          element={<Wardrobe />}
         />
 
         <Route
           path="/wardrobe/add"
-          element={
-            <ComingSoon
-              title="Add Clothing"
-              description="Upload clothing photos and let AI recognise their attributes."
-            />
-          }
+          element={<AddClothing />}
         />
+            <Route
+              path="/wardrobe/:id"
+              element={<ClothingDetails />}
+            />
+
+            <Route
+              path="/wardrobe/:id/edit"
+              element={<EditClothing />}
+            />
 
         <Route
           path="/outfit-generator"
