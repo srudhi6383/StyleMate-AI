@@ -2,16 +2,12 @@ import express from "express";
 import dotenv from "dotenv";
 import cors from "cors";
 import cookieParser from "cookie-parser";
-
 import connectDB from "./config/db.js";
 import authRoutes from "./routes/auth.routes.js";
 import userRoutes from "./routes/user.routes.js";
-
-import {
-  notFound,
-  errorHandler,
-} from "./middleware/error.middleware.js";
+import { notFound, errorHandler } from "./middleware/error.middleware.js";
 import wardrobeRoutes from "./routes/wardrobe.routes.js";
+import aiRoutes from "./routes/ai.routes.js";
 import { configureCloudinary } from "./config/cloudinary.js";
 
 dotenv.config();
@@ -50,6 +46,7 @@ app.get("/api/health", (req, res) => {
 app.use("/api/auth", authRoutes);
 app.use("/api/users", userRoutes);
 app.use("/api/wardrobe", wardrobeRoutes);
+app.use("/api/ai", aiRoutes);
 
 // Error middleware
 app.use(notFound);
